@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.editor-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.swiper {
+    width: 360px;
+    height: 640px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.swiper-slide {
+    position: relative;
+    background-color: #000;
+}
+
+.swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-element {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px;
+    font-size: 24px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    min-width: 50px;
+    text-align: center;
+    border: 2px dashed transparent;
+    cursor: text; /* Cursor indicates typing */
+}
+
+.text-element.selected {
+    border-color: #00aaff;
+    z-index: 10;
+}
+
+/* Styles for the drag handle */
+.drag-handle {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    background-color: #00aaff;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    cursor: move;
+    opacity: 0; /* Hide by default */
+    transition: opacity 0.2s;
+    z-index: 11;
+}
+
+/* Show the handle only when the text box is selected */
+.text-element.selected .drag-handle {
+    opacity: 1;
+}
+
+.controls {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 250px;
+}
+
+.controls h3 {
+    margin-top: 0;
+    text-align: center;
+    color: #333;
+}
+
+.controls label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: -10px;
+}
+
+.controls input, .controls select, .controls button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.controls button {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.controls button:hover {
+    background-color: #0056b3;
+}
